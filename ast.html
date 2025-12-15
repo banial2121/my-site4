@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Галерея с Астана</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />  
+  <!-- AOS CSS -->  
+   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">  
+   <!-- Наш CSS -->  
+    <link rel="stylesheet" href="ast.css" />
+</head>
+<body>  
+  <header>
+      <img
+        src="https://www.shutterstock.com/image-vector/family-icon-flat-illustration-vector-260nw-1444796702.jpg"
+        width="65" alt="">
+        <a href="toe.html">Главное</a>
+    </header>
+
+   <h1>Астана</h1>
+
+    <!-- Главное изображение -->
+<div class="main-image" data-aos="zoom-in">
+  <img src="images/.jpg" alt="Главное изображение">
+</div>
+
+<!-- Галерея -->
+<div class="gallery">
+  <div class="card" data-aos="fade-right" data-aos-delay="200">
+    <img src="images/photo7.jpg" alt="Фото 1">
+    <p>Нургалиев Эрик</p>
+  </div>
+  <div class="card" data-aos="fade-left" data-aos-delay="400">
+    <img src="images/photo6.jpg" alt="Фото 2">
+    <p>Мухамеджанова Гаухар</p>
+  </div>
+  <div class="card" data-aos="fade-down" data-aos-delay="600">
+    <img src="images/photo8.jpg" alt="Фото 3">
+    <p>Булатов Даниал</p>
+  </div>
+  <div class="card" data-aos="fade-up" data-aos-delay="800">
+    <img src="images/photo9.jpg" alt="Фото 4">
+    <p>Булатов Арнур</p>
+  </div>
+</div>
+    
+    <div class="overlay" id="overlay">
+        <img src="" alt="Увеличенное фото" id="overlay-img">
+    </div>
+
+    <script>
+  const overlay = document.getElementById('overlay');
+  const overlayImg = document.getElementById('overlay-img');
+  const images = document.querySelectorAll('.card img, .main-image img');
+
+  images.forEach(img => {
+    img.addEventListener('click', () => {
+      overlayImg.src = img.src; // копируем источник изображения
+      overlay.classList.add('show'); // показываем оверлей
+    });
+  });
+
+  // Закрыть по клику на оверлей
+  overlay.addEventListener('click', () => {
+    overlay.classList.remove('show');
+  });
+</script>
+  </div>  <!-- AOS JS -->  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>  <script>
+    AOS.init({
+      duration: 900,
+      once: true
+    });
+  </script></body>
+</html>
